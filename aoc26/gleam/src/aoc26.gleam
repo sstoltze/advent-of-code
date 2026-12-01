@@ -1,5 +1,18 @@
+import aoc26/day1
+import argv
+import gleam/int
 import gleam/io
 
 pub fn main() -> Nil {
-  io.println("Hello from aoc26!")
+  case argv.load().arguments {
+    ["one"] -> {
+      let #(_, input) = read_file("../input/day1-1.txt")
+      input |> day1.part_1() |> int.to_string() |> io.println()
+      input |> day1.part_2() |> int.to_string() |> io.println()
+    }
+    _ -> io.println("Nope")
+  }
 }
+
+@external(erlang, "file", "read_file")
+pub fn read_file(file_name: String) -> #(a, String)
