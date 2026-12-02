@@ -1,4 +1,5 @@
 import aoc26/day1
+import aoc26/day2
 import gleam/list
 import gleeunit
 
@@ -34,4 +35,16 @@ pub fn day_one_test() {
 
   assert day1.part_1(input) == 186_276
   assert day1.part_2(input) == 193_050
+}
+
+pub fn day_2_test() {
+  assert day2.part_1("obbvb") == 16
+  assert day2.part_1("roygbv") == 11
+  assert day2.part_1("vbgyor") == 30
+  assert day2.part_1("vvvvvv") == 35
+
+  assert day2.part_2("rybryb") == 32
+  assert day2.part_2("vrvbvg") == 33
+  assert day2.part_2("groovyyoyo") == 55
+  assert day2.part_2("roygbvroygbvroygbv") == 103
 }
