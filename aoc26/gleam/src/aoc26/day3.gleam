@@ -1,6 +1,7 @@
 import gleam/dict
 import gleam/int
 import gleam/list
+import gleam/result
 import gleam/string
 
 type Grid =
@@ -8,25 +9,32 @@ type Grid =
 
 pub fn part_1(input: String) -> Int {
   let #(grid, size) = parse(input)
-  count_squares(grid, #(0, 0), size)
+  let squares = count_squares(grid, size)
+  squares |> dict.get(#(0, 0)) |> result.unwrap(0)
 }
 
-pub fn part_2(input: String) -> Int {
+pub fn part_2(_input: String) -> Int {
   0
 }
 
-pub fn count_squares(grid: Grid, at: #(Int, Int), size: #(Int, Int)) -> Int {
-  let #(x, y) = at
+pub fn count_squares(grid, size) -> dict.Dict(#(Int, Int), Int) {
   let #(max_x, max_y) = size
-  case max_x - x, max_y - y {
-    n, m if n <= 1 || m <= 1 -> 0
-    _, _ -> {
-      squares_here(grid, at, size)
-      + count_squares(grid, #(x + 1, y), size)
-      + count_squares(grid, #(x, y + 1), size)
-      - count_squares(grid, #(x + 1, y + 1), size)
-    }
-  }
+  list.fold(
+    int.range(0, max_x, [], list.prepend),
+    dict.new(),
+    fn(acc, row_index) {
+      list.fold(int.range(0, max_y, [], list.prepend), acc, fn(acc, col_index) {
+        dict.insert(
+          acc,
+          #(row_index, col_index),
+          squares_here(grid, #(row_index, col_index), size)
+            + result.unwrap(dict.get(acc, #(row_index + 1, col_index)), 0)
+            + result.unwrap(dict.get(acc, #(row_index, col_index + 1)), 0)
+            - result.unwrap(dict.get(acc, #(row_index + 1, col_index + 1)), 0),
+        )
+      })
+    },
+  )
 }
 
 pub fn squares_here(grid: Grid, at: #(Int, Int), size: #(Int, Int)) -> Int {
