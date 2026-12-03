@@ -1,5 +1,6 @@
 import aoc26/day1
 import aoc26/day2
+import aoc26/day3
 import gleam/list
 import gleeunit
 
@@ -47,4 +48,88 @@ pub fn day_2_test() {
   assert day2.part_2("vrvbvg") == 33
   assert day2.part_2("groovyyoyo") == 55
   assert day2.part_2("roygbvroygbvroygbv") == 103
+}
+
+pub fn day_3_test() {
+  assert day3.part_1(
+      "#...#
+  .....
+  .....
+  .....
+  #...#",
+    )
+    == 1
+  assert day3.part_1(
+      ".#..#
+  .....
+  .....
+  .#..#
+  .....",
+    )
+    == 1
+  assert day3.part_1(
+      ".....
+.....
+.##..
+.##..
+.....",
+    )
+    == 1
+  assert day3.part_1(
+      "#.###
+.##.#
+##.##
+.#.#.
+.##.#",
+    )
+    == 1
+  assert day3.part_1(
+      "#...#
+.....
+..#.#
+.....
+#.#.#",
+    )
+    == 2
+  assert day3.part_1(
+      "#..#
+.##.
+.##.
+#..#",
+    )
+    == 2
+  assert day3.part_1(
+      "#...#..
+.......
+..#...#
+.......
+#...#..
+.......
+..#...#",
+    )
+    == 2
+  assert day3.part_1(
+      ".##..
+.##.#
+.....
+#.##.
+..##.",
+    )
+    == 2
+  assert day3.part_1(
+      "#.#.#
+.....
+#.#.#
+.....
+#.#.#",
+    )
+    == 5
+  assert day3.part_1(
+      "#####
+#####
+#####
+#####
+#####",
+    )
+    == 30
 }

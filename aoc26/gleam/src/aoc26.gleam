@@ -1,5 +1,6 @@
 import aoc26/day1
 import aoc26/day2
+import aoc26/day3
 import argv
 import gleam/int
 import gleam/io
@@ -11,6 +12,9 @@ pub fn main() -> Nil {
     }
     ["two"] -> {
       #("../input/day2-1.txt", day2.part_1, day2.part_2)
+    }
+    ["three"] -> {
+      #("../input/day3-1.txt", day3.part_1, day3.part_2)
     }
     _ -> #("", fn(_x) { 0 }, fn(_x) { 0 })
   }
