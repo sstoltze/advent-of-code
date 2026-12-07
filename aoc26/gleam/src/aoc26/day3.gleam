@@ -1,7 +1,6 @@
 import gleam/dict
 import gleam/int
 import gleam/list
-import gleam/result
 import gleam/string
 
 type Grid =
@@ -9,32 +8,13 @@ type Grid =
 
 pub fn part_1(input: String) -> Int {
   let #(grid, size) = parse(input)
-  let squares = count_squares(grid, size)
-  squares |> dict.get(#(0, 0)) |> result.unwrap(0)
+  dict.fold(grid, 0, fn(acc, key, _value) {
+    acc + squares_here(grid, key, size)
+  })
 }
 
 pub fn part_2(_input: String) -> Int {
   0
-}
-
-pub fn count_squares(grid, size) -> dict.Dict(#(Int, Int), Int) {
-  let #(max_x, max_y) = size
-  list.fold(
-    int.range(0, max_x, [], list.prepend),
-    dict.new(),
-    fn(acc, row_index) {
-      list.fold(int.range(0, max_y, [], list.prepend), acc, fn(acc, col_index) {
-        dict.insert(
-          acc,
-          #(row_index, col_index),
-          squares_here(grid, #(row_index, col_index), size)
-            + result.unwrap(dict.get(acc, #(row_index + 1, col_index)), 0)
-            + result.unwrap(dict.get(acc, #(row_index, col_index + 1)), 0)
-            - result.unwrap(dict.get(acc, #(row_index + 1, col_index + 1)), 0),
-        )
-      })
-    },
-  )
 }
 
 pub fn squares_here(grid: Grid, at: #(Int, Int), size: #(Int, Int)) -> Int {
