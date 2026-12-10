@@ -3,6 +3,8 @@ import aoc26/day2
 import aoc26/day3
 import aoc26/day4
 import aoc26/day5
+
+// import aoc26/day7
 import argv
 import gleam/int
 import gleam/io
@@ -24,6 +26,9 @@ pub fn main() -> Nil {
     ["five"] -> {
       #("../input/day5-1.txt", day5.part_1, day5.part_2)
     }
+    // ["seven"] -> {
+    //   #("../input/day7-1.txt", day7.part_1, day7.part_2)
+    // }
     _ -> #("", fn(_x) { 0 }, fn(_x) { 0 })
   }
   let #(_, input) = read_file(file)

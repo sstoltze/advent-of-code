@@ -3,6 +3,7 @@ import aoc26/day2
 import aoc26/day3
 import aoc26/day4
 import aoc26/day5
+import aoc26/day7
 import gleam/list
 import gleeunit
 
@@ -220,4 +221,18 @@ pub fn day_5_test() {
   assert day5.part_1("[9] [*9] [/2] [1->9] [oct] [bksp]") == 4268
   assert day5.press_button(8192, day5.Multiply(2)) == 8192
   assert day5.part_2("[9] [*9] [/2] [1->9] [oct] [bksp]") == 35_332_647
+}
+
+pub fn day_7_test() {
+  assert day7.part_1(
+      "A is at 10606,13707
+B is +17,-161 from A
+C is -91,+60 from D
+E is at 10379,13888
+G is +0,-0 from H
+SHOVEL is between F and C
+F is at 9960,13817
+D is between E and B",
+    )
+    == #(10_185, 13_797)
 }
