@@ -2,6 +2,7 @@ import aoc26/day1
 import aoc26/day2
 import aoc26/day3
 import aoc26/day4
+import aoc26/day5
 import gleam/list
 import gleeunit
 
@@ -142,28 +143,32 @@ pub fn day_3_test() {
 #####",
     )
     == 30
-  //   assert day3.part_2(
-  //       "
+  // assert day3.part_2(
+  //     // 0,1 - 1,4
+  //     // 3,0 - 4,3
+  //     // 0,1 - 0,5
+  //     // 4,1 - 4,5
+  //     "
   // .#...
   // ....#
   // .....
   // #....
   // ...#.",
-  //     )
-  //     == 1
+  //   )
+  //   == 1
 
-  //   assert day3.part_2(
-  //       "
+  // assert day3.part_2(
+  //     "
   // ..#..
   // .....
   // #...#
   // .....
   // ..#..",
-  //     )
-  //     == 1
+  //   )
+  //   == 1
 
-  //   assert day3.part_2(
-  //       "
+  // assert day3.part_2(
+  //     "
   // ...#...
   // .......
   // .......
@@ -171,11 +176,11 @@ pub fn day_3_test() {
   // .......
   // .......
   // ...#...",
-  //     )
-  //     == 1
+  //   )
+  //   == 1
 
-  //   assert day3.part_2(
-  //       "
+  // assert day3.part_2(
+  //     "
   // #..#..#
   // .......
   // .......
@@ -183,8 +188,8 @@ pub fn day_3_test() {
   // .......
   // .......
   // #..#..#",
-  //     )
-  //     == 6
+  //   )
+  //   == 6
 }
 
 pub fn day_4_test() {
@@ -199,4 +204,20 @@ o??v???y
 ???",
     )
     == 16
+}
+
+pub fn day_5_test() {
+  assert day5.press_button(0, day5.Multiply(11)) == 0
+  assert day5.press_button(123, day5.Multiply(11)) == 1353
+  assert day5.press_button(118, day5.Divide(7)) == 16
+  assert day5.press_button(16, day5.Divide(7)) == 2
+  assert day5.press_button(101, day5.Replace(1, 8)) == 808
+  assert day5.press_button(123, day5.Octal) == 173
+  assert day5.press_button(173, day5.Octal) == 255
+  assert day5.press_button(26, day5.Backspace) == 2
+  assert day5.press_button(2, day5.Backspace) == 0
+  assert day5.press_button(0, day5.Backspace) == 0
+  assert day5.part_1("[9] [*9] [/2] [1->9] [oct] [bksp]") == 4268
+  assert day5.press_button(8192, day5.Multiply(2)) == 8192
+  assert day5.part_2("[9] [*9] [/2] [1->9] [oct] [bksp]") == 35_332_647
 }
